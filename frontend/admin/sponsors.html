@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor Management - Scholarship Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Scholarship Management System</h1>
+            <nav class="main-nav">
+                <span>Welcome, Admin</span>
+                <a href="../login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Sponsor Management</h1>
+        
+        <div class="action-buttons">
+            <button id="add-sponsor-btn" class="btn-primary">Add New Sponsor</button>
+        </div>
+        
+        <div id="sponsor-form-container" class="form-container" style="display: none;">
+            <h2 id="form-title">Add New Sponsor</h2>
+            <form id="sponsor-form">
+                <input type="hidden" id="sponsor-id">
+                
+                <div class="form-group">
+                    <label for="sponsor-name">Sponsor Name:</label>
+                    <input type="text" id="sponsor-name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-person">Contact Person:</label>
+                        <input type="text" id="contact-person" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="text" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sponsorship-amount">Sponsorship Amount:</label>
+                        <input type="number" id="sponsorship-amount" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <textarea id="address" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">Start Date:</label>
+                        <input type="date" id="start-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="end-date">End Date:</label>
+                        <input type="date" id="end-date">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Status:</label>
+                    <select id="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Save Sponsor</button>
+                <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+            </form>
+        </div>
+        
+        <div class="table-container">
+            <table id="sponsors-table">
+                <thead>
+                    <tr>
+                        <th>Sponsor Name</th>
+                        <th>Contact Person</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Sponsorship Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Sponsor data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="../js/sponsors.js"></script>
+</body>
+</html>

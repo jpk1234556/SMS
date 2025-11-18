@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor Profile - Scholarship Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .main-container {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .content-area {
+            flex: 1;
+        }
+        
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-photo-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+        }
+        
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #FFA500;
+        }
+        
+        .edit-photo-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: #FFA500;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .profile-details {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            width: 30%;
+            color: #333;
+        }
+        
+        .detail-value {
+            width: 70%;
+            color: #666;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .detail-row {
+                flex-direction: column;
+            }
+            
+            .detail-label, .detail-value {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Scholarship Management System</h1>
+            <nav class="main-nav">
+                <span>Welcome, Sponsor</span>
+                <a href="../login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-container">
+            <div class="content-area">
+                <h1>Sponsor Profile</h1>
+        
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-photo-container">
+                    <img id="profilePhoto" class="profile-photo" src="https://via.placeholder.com/150/FFA500/FFFFFF?text=Sponsor" alt="Sponsor Profile Photo">
+                    <button class="edit-photo-btn" id="editPhotoBtn">✏️</button>
+                </div>
+                <h2 id="sponsorName">Global Education Fund</h2>
+                <p id="sponsorEmail">contact@gef.org</p>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-row">
+                    <div class="detail-label">Organization:</div>
+                    <div class="detail-value" id="organizationName">Global Education Fund</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Contact Person:</div>
+                    <div class="detail-value" id="contactPerson">John Smith</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Email:</div>
+                    <div class="detail-value" id="email">contact@gef.org</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Phone:</div>
+                    <div class="detail-value" id="phone">+1 (555) 123-4567</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Address:</div>
+                    <div class="detail-value" id="address">123 Education Blvd, New York, NY 10001</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Website:</div>
+                    <div class="detail-value" id="website">www.globaleducationfund.org</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Total Contributions:</div>
+                    <div class="detail-value" id="contributions">$50,000.00</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Active Scholarships:</div>
+                    <div class="detail-value" id="activeScholarships">12</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Member Since:</div>
+                    <div class="detail-value" id="memberSince">January 15, 2020</div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-primary" id="editProfileBtn">Edit Profile</button>
+                <button class="btn-secondary" id="changePasswordBtn">Change Password</button>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/sponsor-profile.js"></script>
+</body>
+</html>

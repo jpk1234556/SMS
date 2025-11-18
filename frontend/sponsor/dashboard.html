@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor Dashboard - Scholarship Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .main-container {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .content-area {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Scholarship Management System</h1>
+            <nav class="main-nav">
+                <span>Welcome, Sponsor</span>
+                <a href="../login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-container">
+            <div class="content-area">
+                <h1>Sponsor Dashboard</h1>
+        
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>My Scholars</h3>
+                <p id="scholar-count">0</p>
+            </div>
+            
+            <div class="stat-card">
+                <h3>Total Contributions</h3>
+                <p id="contribution-total">$0.00</p>
+            </div>
+            
+            <div class="stat-card">
+                <h3>Ongoing Scholarships</h3>
+                <p id="ongoing-count">0</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-actions">
+            <h2>My Activities</h2>
+            <div class="action-buttons">
+                <a href="scholars.html" class="btn-primary">View My Scholars</a>
+                <a href="progress.html" class="btn-primary">View Progress Reports</a>
+                <a href="payments.html" class="btn-primary">Payment History</a>
+                <a href="profile.html" class="btn-primary">My Profile</a>
+            </div>
+        </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/sponsor-dashboard.js"></script>
+</body>
+</html>

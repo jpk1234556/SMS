@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Scholars - Scholarship Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .main-container {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .content-area {
+            flex: 1;
+        }
+        
+        .scholars-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .scholars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .scholar-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .scholar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scholar-header {
+            background-color: #FFA500;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .scholar-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFA500;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+            border: 3px solid white;
+        }
+        
+        .scholar-name {
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .scholar-major {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .scholar-body {
+            padding: 1.5rem;
+        }
+        
+        .scholar-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .scholar-detail:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .detail-value {
+            color: #666;
+        }
+        
+        .scholar-footer {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .progress-container {
+            margin: 1rem 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #FFA500;
+            border-radius: 4px;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .search-bar {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .search-bar button {
+            padding: 0.75rem 1.5rem;
+            background-color: #FFA500;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .scholars-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .scholars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>Scholarship Management System</h1>
+            <nav class="main-nav">
+                <span>Welcome, Sponsor</span>
+                <a href="../login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-container">
+            <div class="content-area">
+                <div class="scholars-header">
+                    <h1>My Scholars</h1>
+            <button class="btn-primary" id="addScholarBtn">Add New Scholar</button>
+        </div>
+        
+        <div class="filter-section">
+            <h2>Filter Scholars</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search scholars by name, major, or university...">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="university">University</label>
+                    <select id="university">
+                        <option value="">All Universities</option>
+                        <option value="1">State University</option>
+                        <option value="2">Tech College</option>
+                        <option value="3">Liberal Arts Institute</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="major">Major</label>
+                    <select id="major">
+                        <option value="">All Majors</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="math">Mathematics</option>
+                        <option value="eng">Engineering</option>
+                        <option value="bus">Business</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="year">Year</label>
+                    <select id="year">
+                        <option value="">All Years</option>
+                        <option value="1">Freshman</option>
+                        <option value="2">Sophomore</option>
+                        <option value="3">Junior</option>
+                        <option value="4">Senior</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="on-leave">On Leave</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-primary" id="applyFilter">Apply Filters</button>
+        </div>
+        
+        <div class="scholars-grid">
+            <div class="scholar-card">
+                <div class="scholar-header">
+                    <div class="scholar-avatar">JD</div>
+                    <h2 class="scholar-name">John Doe</h2>
+                    <p class="scholar-major">Computer Science</p>
+                </div>
+                <div class="scholar-body">
+                    <div class="scholar-detail">
+                        <span class="detail-label">University:</span>
+                        <span class="detail-value">State University</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Year:</span>
+                        <span class="detail-value">Junior</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">GPA:</span>
+                        <span class="detail-value">3.25</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Attendance:</span>
+                        <span class="detail-value">89%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Scholarship Progress</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scholar-footer">
+                    <button class="btn-primary btn-sm">View Details</button>
+                    <button class="btn-secondary btn-sm">Send Message</button>
+                </div>
+            </div>
+            
+            <div class="scholar-card">
+                <div class="scholar-header">
+                    <div class="scholar-avatar">JS</div>
+                    <h2 class="scholar-name">Jane Smith</h2>
+                    <p class="scholar-major">Mathematics</p>
+                </div>
+                <div class="scholar-body">
+                    <div class="scholar-detail">
+                        <span class="detail-label">University:</span>
+                        <span class="detail-value">Tech College</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Year:</span>
+                        <span class="detail-value">Senior</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">GPA:</span>
+                        <span class="detail-value">3.92</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Attendance:</span>
+                        <span class="detail-value">95%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Scholarship Progress</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scholar-footer">
+                    <button class="btn-primary btn-sm">View Details</button>
+                    <button class="btn-secondary btn-sm">Send Message</button>
+                </div>
+            </div>
+            
+            <div class="scholar-card">
+                <div class="scholar-header">
+                    <div class="scholar-avatar">RJ</div>
+                    <h2 class="scholar-name">Robert Johnson</h2>
+                    <p class="scholar-major">Engineering</p>
+                </div>
+                <div class="scholar-body">
+                    <div class="scholar-detail">
+                        <span class="detail-label">University:</span>
+                        <span class="detail-value">Liberal Arts Institute</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Year:</span>
+                        <span class="detail-value">Sophomore</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">GPA:</span>
+                        <span class="detail-value">3.10</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Attendance:</span>
+                        <span class="detail-value">92%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Scholarship Progress</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scholar-footer">
+                    <button class="btn-primary btn-sm">View Details</button>
+                    <button class="btn-secondary btn-sm">Send Message</button>
+                </div>
+            </div>
+            
+            <div class="scholar-card">
+                <div class="scholar-header">
+                    <div class="scholar-avatar">EP</div>
+                    <h2 class="scholar-name">Emily Parker</h2>
+                    <p class="scholar-major">Business</p>
+                </div>
+                <div class="scholar-body">
+                    <div class="scholar-detail">
+                        <span class="detail-label">University:</span>
+                        <span class="detail-value">State University</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Year:</span>
+                        <span class="detail-value">Freshman</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">GPA:</span>
+                        <span class="detail-value">3.50</span>
+                    </div>
+                    <div class="scholar-detail">
+                        <span class="detail-label">Attendance:</span>
+                        <span class="detail-value">87%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Scholarship Progress</span>
+                            <span>40%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scholar-footer">
+                    <button class="btn-primary btn-sm">View Details</button>
+                    <button class="btn-secondary btn-sm">Send Message</button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/sponsor-scholars.js"></script>
+</body>
+</html>
