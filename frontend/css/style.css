@@ -135,6 +135,27 @@ body {
     box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.2);
 }
 
+/* Login/Register Link Styles */
+.login-link,
+.register-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.login-link a,
+.register-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover,
+.register-link a:hover {
+    text-decoration: underline;
+}
+
 /* Button Styles */
 .btn-login {
     width: 100%;
